@@ -30,6 +30,25 @@ export const entries: Entry[] = [
       caption:
         "Cameras, switches and networks feed event correlation. The AI layer I built alone (RAG, an MCP server, LangGraph agents and a fine-tuned triage model) turns events into reports, briefings, correlations, IOC labels, chatbot answers and triaged alerts.",
     },
+    themes: [
+      {
+        id: "benchmark",
+        name: "aibench",
+        summary: "Nightly evaluation of every CyberBridge AI feature",
+        built: [
+          "347 test cases, GPT-5 against self-hosted Qwen 3.5-4B",
+          "LLM judges and a noise band, so only real drops count",
+          "Fixing agent and red team run every night",
+        ],
+        stack: ["Python", "Claude Code", "promptfoo", "Langfuse"],
+        sample: {
+          kind: "diagram",
+          id: "benchmark",
+          caption:
+            "Every night, 347 test cases run across the 10 AI features on a cloud and a self-hosted model. LLM judges score quality next to tokens, speed and cost. A regression beyond the 95% noise band starts a fixing agent, whose fix must pass a 30% held-out set and my review. A promptfoo red team attacks every feature.",
+        },
+      },
+    ],
   },
   {
     id: "wisdom",
@@ -52,31 +71,6 @@ export const entries: Entry[] = [
       kind: "walkthrough",
       caption:
         "A simulation with illustrative output. A bug crashes the service, then the agent detects it, diagnoses it with a local model, patches and commits the code, and verifies the service, retrying once before opening a pull request.",
-    },
-  },
-  {
-    id: "benchmark",
-    name: "aibench",
-    summary: "Nightly evaluation of every CyberBridge AI feature",
-    tag: "work",
-    dates: "Sherpa Tribe · CyberBridge",
-    filters: ["projects"],
-    built: [
-      "347 test cases, GPT-5 against self-hosted Qwen 3.5-4B",
-      "LLM judges and a noise band, so only real drops count",
-      "Fixing agent and red team run every night",
-    ],
-    stack: [
-      "Python",
-      "Claude Code",
-      "promptfoo",
-      "Langfuse",
-    ],
-    sample: {
-      kind: "diagram",
-      id: "benchmark",
-      caption:
-        "Every night, 347 test cases run across the 10 AI features on a cloud and a self-hosted model. LLM judges score quality next to tokens, speed and cost. A regression beyond the 95% noise band starts a fixing agent, whose fix must pass a 30% held-out set and my review. A promptfoo red team attacks every feature.",
     },
   },
   {

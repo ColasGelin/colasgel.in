@@ -56,7 +56,8 @@ describe("Portfolio", () => {
       screen.getByRole("button", { name: /^CyberBridge/ }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText(/RAG over the docs, and an MCP server/)).toBeVisible();
-    expect(await screen.findByText("diagram sample")).toBeInTheDocument();
+    expect(await screen.findAllByText("diagram sample")).toHaveLength(2);
+    expect(screen.getByRole("heading", { name: "aibench" })).toBeVisible();
   });
 
   test("Hackathons filter shows 2 rows and selects Re-Fresh", async () => {
@@ -321,7 +322,7 @@ describe("Portfolio on a phone", () => {
     ).not.toBeInTheDocument();
     expect(
       within(screen.getByRole("list", { name: "Work" })).getAllByRole("button"),
-    ).toHaveLength(13);
+    ).toHaveLength(12);
   });
 
   test("the sample opens inside its row, one at a time", async () => {

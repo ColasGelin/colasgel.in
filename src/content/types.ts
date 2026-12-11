@@ -29,6 +29,16 @@ export type SampleSpec =
   | { kind: "queue"; caption: string }
   | { kind: "codesearch"; caption: string };
 
+// A second topic inside an entry, shown as its own block under the main one.
+export type Theme = {
+  id: string;
+  name: string;
+  summary: string;
+  built: string[];
+  stack: string[];
+  sample?: SampleSpec;
+};
+
 export type Entry = {
   id: string;
   name: string;
@@ -42,4 +52,5 @@ export type Entry = {
   sample?: SampleSpec;
   // Real output from the project, shown small under everything else.
   visuals?: Image[];
+  themes?: Theme[];
 };

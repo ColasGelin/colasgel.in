@@ -14,8 +14,8 @@ const ids = (filter: Parameters<typeof filterEntries>[1]) =>
   filterEntries(entries, filter).map((e) => e.id);
 
 describe("entries", () => {
-  test("lists 13 entries with CyberBridge first", () => {
-    expect(entries).toHaveLength(13);
+  test("lists 12 entries with CyberBridge first", () => {
+    expect(entries).toHaveLength(12);
     expect(entries[0].id).toBe("cyberbridge");
   });
 
@@ -111,7 +111,7 @@ describe("content rules", () => {
 
 describe("filterEntries", () => {
   test("all returns everything", () => {
-    expect(ids("all")).toHaveLength(13);
+    expect(ids("all")).toHaveLength(12);
   });
 
   test("work returns the jobs and the school", () => {
@@ -122,8 +122,8 @@ describe("filterEntries", () => {
     expect(ids("hackathons")).toHaveLength(2);
   });
 
-  test("projects returns 8", () => {
-    expect(ids("projects")).toHaveLength(8);
+  test("projects returns 7", () => {
+    expect(ids("projects")).toHaveLength(7);
   });
 
   test("there is no 42 filter", () => {
@@ -156,11 +156,11 @@ describe("entryColor", () => {
     expect(color("lanoria")).toBe(KIND_COLORS.hackathons);
   });
 
-  test("colours a work project as a project", () => {
-    expect(ids("projects")).toContain("benchmark");
-    expect(ids("work")).not.toContain("benchmark");
-    expect(entries.find((e) => e.id === "benchmark")?.tag).toBe("work");
-    expect(color("benchmark")).toBe(KIND_COLORS.projects);
+  test("AI Benchmark is a theme of CyberBridge, not its own entry", () => {
+    expect(entries.find((e) => e.id === "benchmark")).toBeUndefined();
+    const themes = entries.find((e) => e.id === "cyberbridge")?.themes ?? [];
+    expect(themes.map((t) => t.id)).toEqual(["benchmark"]);
+    expect(themes[0].sample).toMatchObject({ kind: "diagram", id: "benchmark" });
   });
 
   test("files 42 School under education with its own colour", () => {

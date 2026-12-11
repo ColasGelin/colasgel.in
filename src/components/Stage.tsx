@@ -90,6 +90,46 @@ export function Stage({
           {entry.link.label}
         </a>
       )}
+      {entry.themes?.map((theme) => (
+        <section
+          key={theme.id}
+          aria-labelledby={`theme-${entry.id}-${theme.id}`}
+          className="flex flex-col gap-3 border-t border-line pt-4"
+        >
+          <div>
+            <h4
+              id={`theme-${entry.id}-${theme.id}`}
+              className="text-base font-medium"
+            >
+              {theme.name}
+            </h4>
+            <p className="font-mono text-xs text-muted">{theme.summary}</p>
+          </div>
+          {theme.sample && (
+            <Sample key={`${entry.id}-${theme.id}`} spec={theme.sample} />
+          )}
+          <ul className="flex list-disc flex-col gap-1.5 pl-4 text-sm leading-relaxed">
+            {theme.built.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          {theme.stack.length > 0 && (
+            <ul
+              aria-label={`${theme.name} stack`}
+              className="flex flex-wrap gap-1.5"
+            >
+              {theme.stack.map((item) => (
+                <li
+                  key={item}
+                  className="rounded border border-line px-2 py-0.5 font-mono text-xs text-muted"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
       {entry.visuals && (
         <section
           aria-labelledby={`visuals-${entry.id}`}
